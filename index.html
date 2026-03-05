@@ -1,0 +1,29 @@
+// Replace your existing fetchGamePix function with this:
+async function fetchGamePix() {
+  const grid = document.getElementById('gamepix-grid');
+  const loader = document.getElementById('loader');
+  
+  // Replace the URL below with the one you generated from GamePix Partners
+  const FEED_URL = 'https://partners.gamepix.com/rss-feed/games?category=All&order=Quality&pagination=96&format=JSON';
+
+  try {
+    const response = await fetch(FEED_URL);
+    if (!response.ok) throw new Error("API Limit or Blocked");
+    
+    const data = await response.json();
+    
+    // GamePix feed usually puts the games in a 'items' or 'data' array
+    allGames = data.items || data.data || data; 
+    
+    displayGames(allGames);
+    loader.style.display = 'none';
+  } catch (e) {
+    console.error(e);
+    loader.style.display = 'none';
+    grid.innerHTML = `
+      <div style="grid-column: 1/-1; padding: 40px; color: #444;">
+        <p>⚠️ DATABASE BLOCKED BY BROWSER</p>
+        <p style="font-size: 0.8rem;">To fix this, upload your code to <b>Replit.com</b> or <b>GitHub</b>.</p>
+      </div>`;
+  }
+}
